@@ -1,0 +1,129 @@
+body > .topbar > nav > a[href] { display: inline-flex; align-items: center; }
+
+@media (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (max-width: 900px) {
+  html:has(body.oicp-portrait) { overflow: hidden; scrollbar-gutter: auto; }
+  body.oicp-portrait {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .oicp-portrait > .topbar {
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 6px 12px !important;
+    gap: 5px !important;
+    flex-wrap: wrap;
+  }
+  .oicp-portrait > .topbar > nav {
+    box-sizing: border-box;
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .oicp-portrait > .topbar > nav > * {
+    min-width: 0;
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(10px, 3.15vw, 15px);
+    padding: 0 2px;
+  }
+  body.oicp-portrait > main {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  body.oicp-portrait > main::-webkit-scrollbar { display: none; }
+  .oicp-portrait > main > :is(#home, #workspace, #principles) {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: clamp(10px, 3vw, 36px);
+    overflow: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .oicp-portrait #home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .oicp-portrait #home .hero-copy { overflow: visible; max-width: 100%; }
+  .oicp-portrait #home h1 { font-size: clamp(25px, min(7vw, 5dvh), 56px); margin: 5px 0; }
+  .oicp-portrait #home .hero-desc { font-size: clamp(12px, 3.4vw, 19px); margin: 6px 0 10px; }
+  .oicp-portrait #home .large { min-height: 44px; padding: 8px 16px; width: auto; }
+  .oicp-portrait #home .hero-foot { margin: 6px 0 0; }
+  .oicp-portrait #home .hero-art {
+    width: 670px;
+    height: 580px;
+    transform: scale(var(--portrait-art-scale, .25));
+    transform-origin: top left;
+    margin: 0;
+    grid-area: 1 / 1;
+  }
+  .oicp-art-slot {
+    display: grid;
+    position: relative;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  .oicp-art-slot > .hero-art { position: absolute; left: var(--portrait-art-left, 0); }
+  .oicp-portrait #principles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto repeat(3, minmax(0, 1fr)) auto;
+    gap: clamp(4px, 1dvh, 12px);
+  }
+  .oicp-portrait #principles > * { grid-column: 1; margin: 0; padding: 5px 10px; }
+  .oicp-portrait #principles h2 { font-size: clamp(19px, 5vw, 36px); line-height: 1.2; margin: 3px 0; }
+  .oicp-portrait #principles h2 br { display: none; }
+  .oicp-portrait #principles h3 { margin: 2px 0; font-size: clamp(14px, 3.5vw, 22px); }
+  .oicp-portrait #principles p { margin: 2px 0; line-height: 1.35; }
+  .oicp-portrait #workspace { display: flex; flex-direction: column; }
+  .oicp-portrait #workspace .workspace-heading { margin: 0 0 5px; }
+  .oicp-portrait #workspace .workspace-heading h2 { max-width: none; }
+  .oicp-portrait #workspace .workspace-heading .eyebrow,
+  .oicp-portrait #workspace .demo-label { display: none; }
+  .oicp-portrait #workspace .tabs { flex: none; overflow-x: auto; scrollbar-width: none; }
+  .oicp-portrait #workspace .workspace { display: block; flex: 1; min-height: 0; }
+  .oicp-portrait #workspace .workspace > :not([data-oicp-active]) { display: none; }
+  .oicp-portrait #workspace .workspace > [data-oicp-active] {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden auto;
+  }
+  .oicp-portrait #workspace .workspace .pane-fit {
+    position: static;
+    width: auto !important;
+    transform: none !important;
+  }
+  .oicp-portrait .oicp-workspace-switch {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    margin: 4px 0;
+    font-size: 13px;
+  }
+}
