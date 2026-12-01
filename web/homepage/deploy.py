@@ -12,8 +12,9 @@ parser.add_argument("--apply", action="store_true")
 args = parser.parse_args()
 target = args.template.resolve(strict=True)
 source = target.read_text(encoding="utf-8")
-required = ('id="home"', 'id="workspace"', 'id="principles"', 'id="roleEntry"', '/oicp/equipment/')
-if source.count("</head>") != 1 or not all(marker in source for marker in required):
+required = ('id="home"', 'id="workspace"', 'id="principles"', 'id="roleEntry"')
+equipment_link = re.search(r'href="(?:/oicp|\{\{\s*oicp_base\s*\}\})/equipment/"', source)
+if source.count("</head>") != 1 or not all(marker in source for marker in required) or not equipment_link:
     parser.error("请选择含三个页面和现有导航入口的 OICP 首页模板。")
 directory = Path(__file__).resolve().parent
 css = (directory / "portal.css").read_text(encoding="utf-8")
