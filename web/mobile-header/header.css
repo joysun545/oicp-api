@@ -1,31 +1,31 @@
 @media (orientation: portrait) and (max-width: 700px) {
-  html body > header.jsd-mobile-header:is(.header,[data-joysun-v06-enabled]) {
+  html body > header:is(.header,.jsd-mobile-header[data-joysun-v06-enabled]) {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: 112px 46px !important;
+    grid-template-rows: 126px 46px !important;
     align-content: start !important;
     gap: 0 !important;
     width: 100% !important;
     max-width: none !important;
-    height: 171px !important;
-    min-height: 171px !important;
+    height: 185px !important;
+    min-height: 185px !important;
     box-sizing: border-box !important;
-    flex: 0 0 171px !important;
+    flex: 0 0 185px !important;
     margin: 0 !important;
     padding: 6px 12px !important;
     background: #f5f7f2 !important;
     border-bottom: 1px solid #dbe4da !important;
     color: #153a33 !important;
   }
-  html body > header.jsd-mobile-header:is(.header,[data-joysun-v06-enabled]) > [data-joysun-v06],
-  html body > header.jsd-mobile-header:is(.header,[data-joysun-v06-enabled]) > .bar {
+  html body > header:is(.header,.jsd-mobile-header[data-joysun-v06-enabled]) > [data-joysun-v06],
+  html body > header:is(.header,.jsd-mobile-header[data-joysun-v06-enabled]) > .bar {
     grid-row: 1;
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
   }
-  html body > header.jsd-mobile-header:is(.header,[data-joysun-v06-enabled]) > nav {
+  html body > header:is(.header,.jsd-mobile-header[data-joysun-v06-enabled]) > nav {
     grid-row: 2;
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -35,7 +35,7 @@
     margin: 0 !important;
     padding: 0 !important;
   }
-  html body > header.jsd-mobile-header:is(.header,[data-joysun-v06-enabled]) > nav > :is(a[href],button) {
+  html body > header:is(.header,.jsd-mobile-header[data-joysun-v06-enabled]) > nav > :is(a[href],button) {
     box-sizing: border-box;
     display: flex !important;
     justify-content: center;
@@ -53,13 +53,13 @@
     font: 500 clamp(11px, 3vw, 14px)/1.15 Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
     white-space: normal;
   }
-  html body > header.jsd-mobile-header:is(.header,[data-joysun-v06-enabled]) > nav > button,
-  html body > header.jsd-mobile-header:is(.header,[data-joysun-v06-enabled]) > nav > a[aria-current="page"],
-  html body > header.jsd-mobile-header:is(.header,[data-joysun-v06-enabled]) > nav > a[aria-current="location"] {
+  html body > header:is(.header,.jsd-mobile-header[data-joysun-v06-enabled]) > nav > button,
+  html body > header:is(.header,.jsd-mobile-header[data-joysun-v06-enabled]) > nav > a[aria-current="page"],
+  html body > header:is(.header,.jsd-mobile-header[data-joysun-v06-enabled]) > nav > a[aria-current="location"] {
     background: #e6eee1;
     border-color: #bfd5c5;
     color: #005d49;
   }
-  html body > header.jsd-mobile-header:is(.header,[data-joysun-v06-enabled]).sitehead > nav > button { grid-column: span 2; }
+  html body > header:is(.header,.jsd-mobile-header[data-joysun-v06-enabled]).sitehead > nav > button { grid-column: span 2; }
   body.oicp-portrait #home .oicp-art-slot > .hero-art { top: 0; }
 }

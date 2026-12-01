@@ -27,7 +27,7 @@ patched = re.sub(
 block = (
     "<!-- JOYSUN MOBILE HEADER BEGIN -->\n"
     f"<style>\n{css}</style>\n"
-    f'<style id="jsd-mobile-project-style">\n{projects}</style>\n'
+    f'<style id="jsd-mobile-project-style" data-joysun-header-version="2">\n{projects}</style>\n'
     f"<script>\n{js}</script>\n"
     "<!-- JOYSUN MOBILE HEADER END -->\n"
 )
